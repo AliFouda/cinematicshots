@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>م. علي فوده — مصطلحات المونتاج</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8cc80;
+  --gold-dim: rgba(201,168,76,0.15);
+  --dark: #0a0a0a;
+  --dark2: #111111;
+  --dark3: #181818;
+  --dark4: #1e1e1e;
+  --text: #e8e0d0;
+  --text-muted: #8a8070;
+  --border: rgba(201,168,76,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* GRAIN */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:linear-gradient(to bottom,rgba(10,10,10,0.98),transparent);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(4px);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;color:var(--gold);
+  letter-spacing:0.05em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--text-muted);font-size:.85rem;
+  text-decoration:none;letter-spacing:.08em;
+  transition:color .3s;font-weight:400;
+}
+.nav-links a:hover{color:var(--gold);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 2rem 4rem;
+  position:relative;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%);
+}
+.hero-tag{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);font-size:.95rem;
+  letter-spacing:.3em;text-transform:uppercase;
+  margin-bottom:2rem;opacity:.8;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,7vw,6rem);
+  font-weight:300;line-height:1.1;
+  color:var(--text);
+  margin-bottom:1.5rem;
+}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero p{
+  max-width:600px;
+  color:var(--text-muted);
+  font-size:1rem;line-height:1.8;
+  margin-bottom:3rem;
+}
+.hero-stats{
+  display:flex;gap:4rem;
+  margin-bottom:3.5rem;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;color:var(--gold);font-weight:600;
+}
+.stat-label{font-size:.75rem;color:var(--text-muted);letter-spacing:.1em;}
+.scroll-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  color:var(--gold);font-size:.85rem;
+  border:1px solid var(--border);
+  padding:.8rem 2rem;text-decoration:none;
+  transition:all .3s;letter-spacing:.1em;
+}
+.scroll-btn:hover{background:var(--gold-dim);}
+
+/* SECTION TITLES */
+.section-title{
+  text-align:center;padding:5rem 2rem 1rem;
+}
+.section-title h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:300;
+  color:var(--text);margin-bottom:.5rem;
+}
+.section-title span{color:var(--gold);}
+.section-title p{color:var(--text-muted);font-size:.9rem;margin-top:.5rem;}
+.divider{
+  width:80px;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+  margin:1.5rem auto;
+}
+
+/* ========================
+   RESOLUTION SECTION
+======================== */
+.resolution-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;padding:2rem 4rem 4rem;
+  max-width:1400px;margin:0 auto;
+}
+.res-card{
+  background:var(--dark3);
+  border:1px solid var(--border);
+  padding:2rem;position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s;
+}
+.res-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+.res-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;background:linear-gradient(to right,var(--gold),transparent);
+}
+.res-badge{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;color:var(--gold);font-weight:700;
+  margin-bottom:.3rem;
+}
+.res-name{font-size:.8rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:1.2rem;}
+.res-visual{
+  display:flex;align-items:flex-end;gap:.4rem;
+  margin:1.2rem 0;height:50px;
+}
+.res-bar{
+  background:linear-gradient(to top,var(--gold),var(--gold-dim));
+  width:100%;border-radius:2px 2px 0 0;
+  min-width:20px;
+}
+.res-pixels{
+  display:flex;justify-content:space-between;
+  font-size:.75rem;color:var(--text-muted);
+  border-top:1px solid var(--border);padding-top:.8rem;margin-top:.8rem;
+}
+.res-pixels strong{color:var(--text);font-weight:600;}
+.res-use{
+  font-size:.8rem;color:var(--text-muted);
+  line-height:1.6;margin-top:.8rem;
+}
+.res-use b{color:var(--gold);}
+
+/* ASPECT RATIO VISUAL */
+.aspect-section{
+  max-width:1200px;margin:0 auto;padding:0 4rem 5rem;
+}
+.aspect-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.5rem;
+}
+.aspect-card{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:1.5rem;text-align:center;
+  transition:border-color .3s;
+}
+.aspect-card:hover{border-color:var(--gold);}
+.aspect-box-wrap{
+  display:flex;justify-content:center;align-items:center;
+  height:100px;margin-bottom:1rem;
+}
+.aspect-box{
+  border:2px solid var(--gold);
+  background:var(--gold-dim);
+  position:relative;
+}
+.aspect-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;color:var(--gold);font-weight:600;
+}
+.aspect-desc{font-size:.78rem;color:var(--text-muted);margin-top:.4rem;line-height:1.5;}
+
+/* ========================
+   FPS SECTION
+======================== */
+.fps-section{
+  background:var(--dark2);padding:5rem 4rem;
+}
+.fps-inner{max-width:1200px;margin:0 auto;}
+.fps-timeline{
+  display:flex;align-items:flex-end;gap:0;
+  margin:3rem 0;border-bottom:2px solid var(--border);
+  padding-bottom:0;position:relative;
+}
+.fps-item{
+  flex:1;text-align:center;position:relative;
+  padding-bottom:1.5rem;cursor:pointer;
+}
+.fps-bar-wrap{
+  display:flex;justify-content:center;margin-bottom:.8rem;
+}
+.fps-bar{
+  width:44px;
+  background:linear-gradient(to top,var(--gold-dim),var(--gold));
+  border-radius:3px 3px 0 0;
+  transition:all .3s;
+  position:relative;
+}
+.fps-item:hover .fps-bar{background:linear-gradient(to top,var(--gold),var(--gold-light));}
+.fps-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;color:var(--gold);font-weight:700;
+}
+.fps-dot{
+  width:10px;height:10px;
+  background:var(--gold);border-radius:50%;
+  margin:0.4rem auto 0;
+}
+.fps-label{font-size:.72rem;color:var(--text-muted);margin-top:.4rem;letter-spacing:.05em;}
+.fps-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.2rem;margin-top:2rem;
+}
+.fps-card{
+  background:var(--dark4);border:1px solid var(--border);
+  padding:1.5rem;position:relative;
+  border-left:3px solid var(--gold);
+}
+.fps-card-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;color:var(--gold);font-weight:700;
+}
+.fps-card-name{font-size:.78rem;color:var(--text-muted);letter-spacing:.08em;margin-bottom:.8rem;}
+.fps-card-desc{font-size:.82rem;color:var(--text);line-height:1.6;}
+.fps-card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;}
+.tag{
+  font-size:.68rem;padding:.2rem .7rem;
+  border:1px solid var(--border);color:var(--text-muted);
+  border-radius:20px;
+}
+.tag.gold{border-color:var(--gold);color:var(--gold);}
+
+/* ========================
+   ENCODER SECTION
+======================== */
+.encoder-section{
+  max-width:1200px;margin:0 auto;padding:5rem 4rem;
+}
+.frame-types{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  margin-top:3rem;
+}
+.frame-card{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:2rem;
+}
+.frame-letter{
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;font-weight:700;
+  line-height:1;margin-bottom:.5rem;
+}
+.frame-card.i-frame .frame-letter{color:var(--gold);}
+.frame-card.p-frame .frame-letter{color:#7ab5e0;}
+.frame-card.b-frame .frame-letter{color:#7ae0a0;}
+.frame-card-title{font-size:.95rem;font-weight:600;margin-bottom:.8rem;}
+.frame-card-desc{font-size:.82rem;color:var(--text-muted);line-height:1.7;}
+/* GOP visual */
+.gop-visual{
+  display:flex;gap:.3rem;align-items:center;
+  margin-top:1.2rem;flex-wrap:wrap;
+}
+.gop-frame{
+  width:36px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:700;border-radius:3px;
+}
+.gop-frame.I{background:rgba(201,168,76,.8);color:#000;}
+.gop-frame.P{background:rgba(122,181,224,.6);color:#000;}
+.gop-frame.B{background:rgba(122,224,160,.5);color:#000;}
+.gop-arrow{color:var(--text-muted);font-size:.7rem;}
+
+.encoder-codecs{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.codec-card{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:1.8rem;transition:border-color .3s;
+}
+.codec-card:hover{border-color:var(--gold);}
+.codec-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;color:var(--gold);font-weight:600;
+  margin-bottom:.3rem;
+}
+.codec-full{font-size:.75rem;color:var(--text-muted);letter-spacing:.05em;margin-bottom:1rem;}
+.codec-bar-wrap{display:flex;align-items:center;gap:.8rem;margin:.6rem 0;}
+.codec-bar-label{font-size:.72rem;color:var(--text-muted);width:60px;text-align:right;flex-shrink:0;}
+.codec-bar-bg{flex:1;height:6px;background:var(--dark4);border-radius:3px;}
+.codec-bar-fill{height:100%;border-radius:3px;background:linear-gradient(to right,var(--gold-dim),var(--gold));}
+.codec-use{font-size:.78rem;color:var(--text-muted);margin-top:1rem;line-height:1.6;}
+.codec-use b{color:var(--gold-light);}
+
+/* ========================
+   COLOR SPACE SECTION
+======================== */
+.color-section{
+  background:var(--dark2);padding:5rem 4rem;
+}
+.color-inner{max-width:1200px;margin:0 auto;}
+.color-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.5rem;margin-top:2rem;
+}
+.color-card{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:1.8rem;position:relative;overflow:hidden;
+}
+.color-swatch{
+  width:100%;height:8px;border-radius:4px;
+  margin-bottom:1.2rem;
+}
+.color-card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;color:var(--gold);font-weight:600;
+  margin-bottom:.3rem;
+}
+.color-card-sub{font-size:.72rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:.8rem;}
+.color-card-desc{font-size:.82rem;color:var(--text-muted);line-height:1.6;}
+.color-card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;}
+
+/* ========================
+   SETTINGS / MOBILE CAM
+======================== */
+.settings-section{
+  max-width:1200px;margin:0 auto;padding:5rem 4rem;
+}
+.settings-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;
+}
+.settings-card{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:2rem;
+}
+.settings-card-head{
+  display:flex;align-items:center;gap:1rem;
+  border-bottom:1px solid var(--border);
+  padding-bottom:1.2rem;margin-bottom:1.5rem;
+}
+.settings-icon{
+  width:44px;height:44px;
+  background:var(--gold-dim);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.settings-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;color:var(--gold);font-weight:600;
+}
+.settings-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.7rem 0;border-bottom:1px solid rgba(201,168,76,.08);
+  font-size:.85rem;
+}
+.settings-row:last-child{border-bottom:none;}
+.settings-key{color:var(--text-muted);}
+.settings-val{
+  color:var(--gold-light);font-weight:600;
+  font-family:'Cormorant Garamond',serif;font-size:1rem;
+}
+.settings-val.rec{color:#e07070;}
+.settings-val.good{color:#7ae0a0;}
+
+/* ========================
+   BITRATE SECTION
+======================== */
+.bitrate-section{
+  background:var(--dark2);padding:5rem 4rem;
+}
+.bitrate-inner{max-width:1200px;margin:0 auto;}
+.bitrate-chart{
+  display:flex;flex-direction:column;gap:1rem;margin-top:2.5rem;
+}
+.bitrate-row{
+  display:flex;align-items:center;gap:1.5rem;
+}
+.bitrate-name{
+  min-width:140px;font-size:.82rem;
+  color:var(--text-muted);text-align:right;
+}
+.bitrate-bar-bg{
+  flex:1;height:28px;background:var(--dark4);
+  border-radius:3px;position:relative;overflow:hidden;
+}
+.bitrate-bar-fill{
+  height:100%;
+  background:linear-gradient(to right,var(--gold-dim),var(--gold));
+  border-radius:3px;
+  display:flex;align-items:center;justify-content:flex-start;
+  padding-right:.6rem;
+  transition:width 1s ease;
+}
+.bitrate-mbps{
+  font-size:.72rem;color:var(--dark);font-weight:700;
+  margin-right:.5rem;
+}
+.bitrate-tag{
+  min-width:80px;font-size:.72rem;
+  color:var(--text-muted);
+}
+
+/* ========================
+   GLOSSARY
+======================== */
+.glossary-section{
+  max-width:1200px;margin:0 auto;padding:5rem 4rem;
+}
+.glossary-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.2rem;margin-top:2rem;
+}
+.gloss-card{
+  background:var(--dark3);border:1px solid var(--border);
+  padding:1.5rem;transition:all .3s;cursor:default;
+}
+.gloss-card:hover{border-color:var(--gold);background:var(--dark4);}
+.gloss-term{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;color:var(--gold);font-weight:600;
+  margin-bottom:.2rem;
+}
+.gloss-en{font-size:.72rem;color:var(--text-muted);letter-spacing:.08em;margin-bottom:.7rem;}
+.gloss-def{font-size:.82rem;color:var(--text-muted);line-height:1.6;}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;padding:2.5rem;
+  font-size:.78rem;color:var(--text-muted);
+}
+footer b{color:var(--gold);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .resolution-grid,.settings-grid,.frame-types{grid-template-columns:1fr;}
+  .fps-section,.encoder-section,.color-section,.settings-section,.bitrate-section,.glossary-section,.aspect-section{padding-left:1.5rem;padding-right:1.5rem;}
+  .resolution-grid{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero-stats{gap:2rem;}
+  .fps-timeline{overflow-x:auto;}
+}
+@media(max-width:600px){
+  nav .nav-links{display:none;}
+  .hero h1{font-size:2.6rem;}
+  .hero-stats{flex-direction:column;gap:1rem;}
+  .gop-visual{justify-content:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">م. علي فوده</div>
+  <ul class="nav-links">
+    <li><a href="#resolution">الريزليوشن</a></li>
+    <li><a href="#fps">الفريم ريت</a></li>
+    <li><a href="#encoder">الإنكودر</a></li>
+    <li><a href="#colorspace">اللون</a></li>
+    <li><a href="#settings">الإعدادات</a></li>
+    <li><a href="#glossary">المصطلحات</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">مصطلحات المونتاج الاحترافي</div>
+  <h1>فهم <em>الفيديو</em><br>من الداخل</h1>
+  <p>دليل بصري شامل لمصطلحات الريزليوشن والفريم ريت والإنكودر والكوديك — بأمثلة عملية للتصوير بالجوال والكاميرا</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">أقسام رئيسية</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">مصطلح احترافي</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">بصري عملي</div></div>
+  </div>
+  <a href="#resolution" class="scroll-btn">ابدأ التعلم ↓</a>
+</section>
+
+<!-- ========================
+     RESOLUTION
+======================== -->
+<section id="resolution">
+  <div class="section-title">
+    <h2>الريزليوشن <span>Resolution</span></h2>
+    <div class="divider"></div>
+    <p>عدد البكسلات الأفقية × العمودية — كلما كان أعلى، التفاصيل أوضح وحجم الملف أكبر</p>
+  </div>
+
+  <div class="resolution-grid">
+
+    <div class="res-card">
+      <div class="res-badge">480p</div>
+      <div class="res-name">SD — STANDARD DEFINITION</div>
+      <div class="res-visual">
+        <div class="res-bar" style="height:20px;background:linear-gradient(to top,#555,#777);"></div>
+      </div>
+      <div class="res-pixels"><span>الأبعاد: <strong>640 × 480</strong></span><span>البكسلات: ~0.3MP</span></div>
+      <div class="res-use">للاستخدام التراثي فقط. <b>لا تستخدم</b> في الإنتاج الحديث. مناسب لمحتوى التواصل القديم أو البث ذو النطاق الترددي المنخفض.</div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-badge">720p</div>
+      <div class="res-name">HD — HIGH DEFINITION</div>
+      <div class="res-visual">
+        <div class="res-bar" style="height:30px;background:linear-gradient(to top,#667,#99a);"></div>
+      </div>
+      <div class="res-pixels"><span>الأبعاد: <strong>1280 × 720</strong></span><span>البكسلات: ~0.9MP</span></div>
+      <div class="res-use">جودة قبولة للستوريز والريلز. <b>الحد الأدنى</b> المقبول لمحتوى السوشيال ميديا.</div>
+    </div>
+
+    <div class="res-card" style="border-color:rgba(201,168,76,0.4);">
+      <div class="res-badge">1080p</div>
+      <div class="res-name">FHD — FULL HIGH DEFINITION</div>
+      <div class="res-visual">
+        <div class="res-bar" style="height:45px;"></div>
+      </div>
+      <div class="res-pixels"><span>الأبعاد: <strong>1920 × 1080</strong></span><span>البكسلات: ~2MP</span></div>
+      <div class="res-use"><b>المعيار الذهبي</b> للمحتوى الرقمي. مناسب لليوتيوب والسوشيال والوثائقيات. الأكثر شيوعاً في الإنتاج الاحترافي.</div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-badge">1440p</div>
+      <div class="res-name">QHD — QUAD HIGH DEFINITION</div>
+      <div class="res-visual">
+        <div class="res-bar" style="height:55px;background:linear-gradient(to top,rgba(201,168,76,.4),rgba(201,168,76,.7));"></div>
+      </div>
+      <div class="res-pixels"><span>الأبعاد: <strong>2560 × 1440</strong></span><span>البكسلات: ~3.7MP</span></div>
+      <div class="res-use">نادر في المحتوى المنشور. يُستخدم أحياناً <b>كبدل عن 4K</b> لتوفير مساحة التخزين.</div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-badge">4K</div>
+      <div class="res-name">UHD — ULTRA HIGH DEFINITION</div>
+      <div class="res-visual">
+        <div class="res-bar" style="height:70px;"></div>
+      </div>
+      <div class="res-pixels"><span>الأبعاد: <strong>3840 × 2160</strong></span><span>البكسلات: ~8MP</span></div>
+      <div class="res-use"><b>الأعلى جودة</b> في الإنتاج الاحترافي. ينصح بتصوير 4K حتى عند النشر بـ1080p للحصول على مرونة في المونتاج والكروب.</div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-badge">8K</div>
+      <div class="res-name">8K UHD — CINEMATIC</div>
+      <div class="res-visual">
+        <div class="res-bar" style="height:80px;background:linear-gradient(to top,rgba(201,168,76,.2),var(--gold-light));"></div>
+      </div>
+      <div class="res-pixels"><span>الأبعاد: <strong>7680 × 4320</strong></span><span>البكسلات: ~33MP</span></div>
+      <div class="res-use">للإنتاج السينمائي ومتاحف الفن. حجم ملفات ضخم جداً. <b>ليس عملياً</b> لمعظم المنتجين حالياً.</div>
+    </div>
+
+  </div>
+
+  <!-- ASPECT RATIOS -->
+  <div class="section-title" style="padding-top:2rem;">
+    <h2 style="font-size:1.8rem;">نسب <span>الأبعاد</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="aspect-section">
+    <div class="aspect-grid">
+      <div class="aspect-card">
+        <div class="aspect-box-wrap">
+          <div class="aspect-box" style="width:89px;height:50px;"></div>
+        </div>
+        <div class="aspect-name">16:9</div>
+        <div class="aspect-desc">الشاشة الأفقية. معيار اليوتيوب والتلفزيون. الأكثر شيوعاً.</div>
+      </div>
+      <div class="aspect-card">
+        <div class="aspect-box-wrap">
+          <div class="aspect-box" style="width:50px;height:89px;"></div>
+        </div>
+        <div class="aspect-name">9:16</div>
+        <div class="aspect-desc">العمودي. معيار ريلز وتيك توك وستوريز. للجوال أولاً.</div>
+      </div>
+      <div class="aspect-card">
+        <div class="aspect-box-wrap">
+          <div class="aspect-box" style="width:70px;height:70px;"></div>
+        </div>
+        <div class="aspect-name">1:1</div>
+        <div class="aspect-desc">المربع. للبوستات والإنستاغرام والتيمب ميل.</div>
+      </div>
+      <div class="aspect-card">
+        <div class="aspect-box-wrap">
+          <div class="aspect-box" style="width:95px;height:58px;"></div>
+        </div>
+        <div class="aspect-name">4:3</div>
+        <div class="aspect-desc">قديم ومرغوب أحياناً كإيفكت فيلمي عتيق.</div>
+      </div>
+      <div class="aspect-card">
+        <div class="aspect-box-wrap">
+          <div class="aspect-box" style="width:100px;height:43px;"></div>
+        </div>
+        <div class="aspect-name">21:9</div>
+        <div class="aspect-desc">السينماسكوب. الأناموفيك. يعطي الطابع السينمائي الحقيقي.</div>
+      </div>
+      <div class="aspect-card">
+        <div class="aspect-box-wrap">
+          <div class="aspect-box" style="width:93px;height:52px;"></div>
+        </div>
+        <div class="aspect-name">1.85:1</div>
+        <div class="aspect-desc">الفيلاسكوب. أكثر نسبة مستخدمة في هوليوود.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     FPS
+======================== -->
+<section id="fps" class="fps-section">
+  <div class="fps-inner">
+    <div class="section-title" style="padding-top:0;">
+      <h2>الفريم ريت <span>Frame Rate</span></h2>
+      <div class="divider"></div>
+      <p>عدد الصور الثابتة التي تُعرض في الثانية الواحدة — يتحكم في ملمس الصورة وطبيعة الحركة</p>
+    </div>
+
+    <!-- FPS BAR CHART -->
+    <div class="fps-timeline">
+      <div class="fps-item">
+        <div class="fps-bar-wrap"><div class="fps-bar" style="height:40px;opacity:.5;"></div></div>
+        <div class="fps-val">24</div>
+        <div class="fps-dot"></div>
+        <div class="fps-label">سينمائي</div>
+      </div>
+      <div class="fps-item">
+        <div class="fps-bar-wrap"><div class="fps-bar" style="height:55px;opacity:.6;"></div></div>
+        <div class="fps-val">25</div>
+        <div class="fps-dot"></div>
+        <div class="fps-label">PAL / تلفزيون</div>
+      </div>
+      <div class="fps-item">
+        <div class="fps-bar-wrap"><div class="fps-bar" style="height:65px;opacity:.7;"></div></div>
+        <div class="fps-val">30</div>
+        <div class="fps-dot"></div>
+        <div class="fps-label">يوتيوب / جوال</div>
+      </div>
+      <div class="fps-item">
+        <div class="fps-bar-wrap"><div class="fps-bar" style="height:80px;opacity:.8;"></div></div>
+        <div class="fps-val">50</div>
+        <div class="fps-dot"></div>
+        <div class="fps-label">سلو موشن ×2</div>
+      </div>
+      <div class="fps-item">
+        <div class="fps-bar-wrap"><div class="fps-bar" style="height:95px;opacity:.9;"></div></div>
+        <div class="fps-val">60</div>
+        <div class="fps-dot"></div>
+        <div class="fps-label">سلو موشن ×2.5</div>
+      </div>
+      <div class="fps-item">
+        <div class="fps-bar-wrap"><div class="fps-bar" style="height:110px;"></div></div>
+        <div class="fps-val">120</div>
+        <div class="fps-dot"></div>
+        <div class="fps-label">سلو موشن ×5</div>
+      </div>
+      <div class="fps-item">
+        <div class="fps-bar-wrap"><div class="fps-bar" style="height:130px;opacity:.85;"></div></div>
+        <div class="fps-val">240</div>
+        <div class="fps-dot"></div>
+        <div class="fps-label">سوبر سلو ×10</div>
+      </div>
+    </div>
+
+    <div class="fps-cards">
+      <div class="fps-card">
+        <div class="fps-card-num">24 fps</div>
+        <div class="fps-card-name">CINEMATIC LOOK</div>
+        <div class="fps-card-desc">اللقطات تبدو ناعمة وسينمائية. الدماغ اعتاد عليه كمعيار السينما منذ الأربعينيات. Motion blur طبيعي وجميل.</div>
+        <div class="fps-card-tags">
+          <span class="tag gold">سينما</span>
+          <span class="tag">وثائقي</span>
+          <span class="tag">ديراما</span>
+        </div>
+      </div>
+      <div class="fps-card">
+        <div class="fps-card-num">30 fps</div>
+        <div class="fps-card-name">BROADCAST / SOCIAL</div>
+        <div class="fps-card-desc">الأفضل لمحتوى السوشيال ميديا والفلوغ. حركة أوضح من 24fps. يعطي شعوراً أكثر واقعية.</div>
+        <div class="fps-card-tags">
+          <span class="tag gold">يوتيوب</span>
+          <span class="tag">ريلز</span>
+          <span class="tag">تيك توك</span>
+        </div>
+      </div>
+      <div class="fps-card">
+        <div class="fps-card-num">60 fps</div>
+        <div class="fps-card-name">SLOW MOTION ×2.5</div>
+        <div class="fps-card-desc">صوّر بـ60 وشغّل بـ24 = سلو موشن ناعم ×2.5. مناسب جداً للأكشن وسبورت والحركة السريعة.</div>
+        <div class="fps-card-tags">
+          <span class="tag gold">سلو موشن</span>
+          <span class="tag">رياضة</span>
+          <span class="tag">حركة</span>
+        </div>
+      </div>
+      <div class="fps-card">
+        <div class="fps-card-num">120 fps</div>
+        <div class="fps-card-name">HIGH FRAME RATE</div>
+        <div class="fps-card-desc">سلو موشن ×5 عند التشغيل بـ24fps. الآيفون والأندرويد الحديث يدعمانه. التفاصيل الدقيقة واضحة جداً.</div>
+        <div class="fps-card-tags">
+          <span class="tag gold">جوال</span>
+          <span class="tag">سلو ×5</span>
+        </div>
+      </div>
+      <div class="fps-card">
+        <div class="fps-card-num">240 fps</div>
+        <div class="fps-card-name">SUPER SLOW MOTION</div>
+        <div class="fps-card-desc">سلو موشن ×10. دقة الصورة أقل (720p عادةً في الجوال). للتأثيرات الدرامية فقط.</div>
+        <div class="fps-card-tags">
+          <span class="tag">سوبر سلو</span>
+          <span class="tag">720p فقط</span>
+        </div>
+      </div>
+
+      <!-- 180 DEGREE RULE -->
+      <div class="fps-card" style="border-left-color:#7ab5e0;">
+        <div class="fps-card-num" style="color:#7ab5e0;">180°</div>
+        <div class="fps-card-name">SHUTTER SPEED RULE</div>
+        <div class="fps-card-desc">قاعدة الـ180 درجة: سرعة الغالق = ضعف الـFPS. تصوير بـ24fps → غالق 1/50. تصوير بـ30fps → غالق 1/60. تصوير بـ60fps → غالق 1/120.</div>
+        <div class="fps-card-tags">
+          <span class="tag gold">قاعدة أساسية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     ENCODER / I P B FRAMES
+======================== -->
+<section id="encoder">
+  <div class="section-title">
+    <h2>الإنكودر <span>& Frame Types</span></h2>
+    <div class="divider"></div>
+    <p>كيف يضغط الكاميرا والبرنامج الفيديو — وكيف يقرأ الإنكودر اللقطات</p>
+  </div>
+
+  <div class="encoder-section">
+    <div class="frame-types">
+      <div class="frame-card i-frame">
+        <div class="frame-letter">I</div>
+        <div class="frame-card-title">Intra Frame — الفريم الكامل</div>
+        <div class="frame-card-desc">صورة كاملة مستقلة بذاتها. لا تعتمد على أي فريم قبلها أو بعدها. أكبر حجماً. هي نقطة البداية لكل مجموعة فريمات (GOP). عند الكات في المونتاج يجب أن يكون على I-Frame لتجنب التشويه.</div>
+        <div class="gop-visual">
+          <div class="gop-frame I">I</div>
+        </div>
+      </div>
+
+      <div class="frame-card p-frame">
+        <div class="frame-letter">P</div>
+        <div class="frame-card-title">Predicted Frame — الفريم التنبؤي</div>
+        <div class="frame-card-desc">يحتوي فقط على الفرق بين الفريم الحالي والـI-Frame السابق. أصغر حجماً. يعتمد على ما سبقه. إذا حذفت I-Frame ستجد الـP-Frames تتشوه أو تتجمد.</div>
+        <div class="gop-visual">
+          <div class="gop-frame I">I</div>
+          <div class="gop-arrow">→</div>
+          <div class="gop-frame P">P</div>
+          <div class="gop-arrow">→</div>
+          <div class="gop-frame P">P</div>
+        </div>
+      </div>
+
+      <div class="frame-card b-frame">
+        <div class="frame-letter">B</div>
+        <div class="frame-card-title">Bi-directional Frame — الفريم ثنائي الاتجاه</div>
+        <div class="frame-card-desc">ينظر لأمام وخلف. يعتمد على I-Frame سابق وP-Frame لاحق. الأكثر ضغطاً والأصغر حجماً. صعب التحرير عليه مباشرة. يُستخدم في الكوديكات عالية الضغط مثل H.265.</div>
+        <div class="gop-visual">
+          <div class="gop-frame I">I</div>
+          <div class="gop-arrow">↔</div>
+          <div class="gop-frame B">B</div>
+          <div class="gop-arrow">↔</div>
+          <div class="gop-frame P">P</div>
+          <div class="gop-arrow">↔</div>
+          <div class="gop-frame B">B</div>
+        </div>
+      </div>
+
+      <!-- GOP -->
+      <div class="frame-card" style="border:1px solid var(--border);padding:2rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-weight:600;margin-bottom:.5rem;">GOP</div>
+        <div class="frame-card-title">Group of Pictures — مجموعة الفريمات</div>
+        <div class="frame-card-desc">هي المجموعة الكاملة من I+P+B frames. كلما كان الـGOP size أصغر = جودة أعلى + حجم أكبر. All-Intra = كل فريم هو I-Frame (أعلى جودة للمونتاج).</div>
+        <div class="gop-visual" style="margin-top:1rem;">
+          <div class="gop-frame I">I</div>
+          <div class="gop-frame B">B</div>
+          <div class="gop-frame B">B</div>
+          <div class="gop-frame P">P</div>
+          <div class="gop-frame B">B</div>
+          <div class="gop-frame B">B</div>
+          <div class="gop-frame P">P</div>
+          <div class="gop-frame B">B</div>
+          <div class="gop-frame I">I</div>
+        </div>
+        <div style="font-size:.72rem;color:var(--text-muted);margin-top:.8rem;">GOP = I B B P B B P B I (مثال)</div>
+      </div>
+    </div>
+
+    <!-- CODECS -->
+    <div class="section-title" style="padding-top:3rem;">
+      <h2 style="font-size:1.8rem;">الكوديكات <span>Codecs</span></h2>
+      <div class="divider"></div>
+      <p>الخوارزمية التي تضغط الفيديو وتفكه — لكل منها مزايا وعيوب</p>
+    </div>
+    <div class="encoder-codecs">
+
+      <div class="codec-card">
+        <div class="codec-name">H.264</div>
+        <div class="codec-full">AVC — ADVANCED VIDEO CODING</div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الجودة</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:72%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الضغط</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:68%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">التوافق</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:98%;"></div></div></div>
+        <div class="codec-use"><b>الأكثر توافقاً.</b> يعمل على كل الأجهزة والمنصات. حجم معقول. مناسب للنشر على السوشيال ميديا واليوتيوب.</div>
+      </div>
+
+      <div class="codec-card" style="border-color:rgba(201,168,76,0.4);">
+        <div class="codec-name">H.265</div>
+        <div class="codec-full">HEVC — HIGH EFFICIENCY VIDEO CODING</div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الجودة</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:90%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الضغط</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:92%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">التوافق</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:65%;"></div></div></div>
+        <div class="codec-use"><b>نصف حجم H.264 بنفس الجودة.</b> الأجهزة الحديثة تدعمه. صعب المونتاج المباشر عليه. يحتاج تحويل أحياناً.</div>
+      </div>
+
+      <div class="codec-card">
+        <div class="codec-name">ProRes</div>
+        <div class="codec-full">APPLE PRORES — EDITING CODEC</div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الجودة</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:97%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الضغط</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:30%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">التوافق</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:50%;"></div></div></div>
+        <div class="codec-use"><b>كوديك المونتاج الاحترافي.</b> حجم ضخم جداً لكن سهل التحرير. يستخدم في Final Cut Pro. الآيفون 15 Pro يصور به مباشرة.</div>
+      </div>
+
+      <div class="codec-card">
+        <div class="codec-name">AV1</div>
+        <div class="codec-full">AOMedia VIDEO 1 — OPEN SOURCE</div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الجودة</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:93%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الضغط</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:95%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">التوافق</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:55%;"></div></div></div>
+        <div class="codec-use">مجاني ومفتوح المصدر. مستقبل البث الرقمي. يوتيوب يدعمه. <b>ثقيل جداً</b> على المعالج عند التشفير.</div>
+      </div>
+
+      <div class="codec-card">
+        <div class="codec-name">RAW</div>
+        <div class="codec-full">CAMERA RAW — UNCOMPRESSED DATA</div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الجودة</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:100%;background:linear-gradient(to right,var(--gold),var(--gold-light));"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">الضغط</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:5%;"></div></div></div>
+        <div class="codec-bar-wrap"><div class="codec-bar-label">التوافق</div><div class="codec-bar-bg"><div class="codec-bar-fill" style="width:30%;"></div></div></div>
+        <div class="codec-use"><b>البيانات الخام من السنسور.</b> لا يوجد ضغط. حجم هائل. مرونة كاملة في الكولور غريدنج. للإنتاج السينمائي.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     COLOR SPACE
+======================== -->
+<section id="colorspace" class="color-section">
+  <div class="color-inner">
+    <div class="section-title" style="padding-top:0;">
+      <h2>مساحة اللون <span>Color Space & Profile</span></h2>
+      <div class="divider"></div>
+      <p>كيف يُسجّل الكاميرا الألوان وكيف تُعالجها في المونتاج</p>
+    </div>
+    <div class="color-grid">
+
+      <div class="color-card">
+        <div class="color-swatch" style="background:linear-gradient(to right,#e50000,#ff8c00,#ffee00,#028121,#004cff,#770088);"></div>
+        <div class="color-card-name">sRGB</div>
+        <div class="color-card-sub">STANDARD RGB — WEB STANDARD</div>
+        <div class="color-card-desc">المعيار الأساسي للويب والشاشات. معظم كاميرات الجوال تصور بيه افتراضياً. كل الألوان مرئية على أي شاشة.</div>
+        <div class="color-card-tags"><span class="tag gold">جوال</span><span class="tag">سوشيال</span><span class="tag">ويب</span></div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-swatch" style="background:linear-gradient(to right,#cc0000,#ff6600,#ffcc00,#00aa00,#0033ff,#660099);"></div>
+        <div class="color-card-name">Rec.709</div>
+        <div class="color-card-sub">ITU-R BT.709 — BROADCAST HD</div>
+        <div class="color-card-desc">معيار التلفزيون HD. نفس نطاق sRGB تقريباً. أغلب الكاميرات المحترفة تسجل بيه افتراضياً. الأفضل للنشر المباشر بدون كولور غريد.</div>
+        <div class="color-card-tags"><span class="tag gold">احترافي</span><span class="tag">يوتيوب</span><span class="tag">بث</span></div>
+      </div>
+
+      <div class="color-card" style="border-color:rgba(201,168,76,0.35);">
+        <div class="color-swatch" style="background:linear-gradient(to right,#b30000,#b35900,#b3b300,#006600,#0000b3,#4d0073,#002b80,#00b3b3);"></div>
+        <div class="color-card-name">Rec.2020</div>
+        <div class="color-card-sub">ITU-R BT.2020 — 4K / HDR</div>
+        <div class="color-card-desc">نطاق ألوان أوسع بكثير من Rec.709. معيار محتوى 4K وHDR. الشاشات العادية لا تعرض كل ألوانه. للإنتاج المتقدم.</div>
+        <div class="color-card-tags"><span class="tag gold">4K</span><span class="tag">HDR</span><span class="tag">سينما</span></div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-swatch" style="background:linear-gradient(to right,#2a2a2a,#666,#aaa,#c8a050,#e8d0a0,#fff5e0);"></div>
+        <div class="color-card-name">Log Profile</div>
+        <div class="color-card-sub">S-LOG / C-LOG / DLOG / V-LOG</div>
+        <div class="color-card-desc">منحنى ضغط لحفظ أكبر نطاق ديناميكي. الصورة تبدو باهتة وغير مشبعة. <b>تحتاج كولور غريد</b> إلزامي. تعطي أقصى مرونة في التحرير.</div>
+        <div class="color-card-tags"><span class="tag gold">كولور غريد</span><span class="tag">DR واسع</span><span class="tag">احترافي</span></div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-swatch" style="background:linear-gradient(to right,#1a1a2e,#16213e,#0f3460,#533483,#e94560,#f5a623);"></div>
+        <div class="color-card-name">HDR</div>
+        <div class="color-card-sub">HIGH DYNAMIC RANGE</div>
+        <div class="color-card-desc">نطاق ديناميكي موسّع. الظلال أكثر تفصيلاً والإضاءة أقل احتراقاً. يحتاج شاشة HDR للمشاهدة الصحيحة. أبل HDR / Dolby Vision / HDR10.</div>
+        <div class="color-card-tags"><span class="tag">Dolby Vision</span><span class="tag">HDR10</span><span class="tag">آيفون</span></div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-swatch" style="background:linear-gradient(to right,#0d0d0d,#1a0a00,#3d1500,#7a3000,#c9a84c,#ffe8a0);"></div>
+        <div class="color-card-name">LUT</div>
+        <div class="color-card-sub">LOOK-UP TABLE — كولور لوك</div>
+        <div class="color-card-desc">جدول تحويل الألوان. يحوّل اللوغ لمظهر احترافي بنقرة. نوعان: Technical LUT (تصحيح) و Creative LUT (إيفكت بصري).</div>
+        <div class="color-card-tags"><span class="tag gold">لوغ → جمال</span><span class="tag">سريع</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     BITRATE
+======================== -->
+<section id="bitrate" class="bitrate-section">
+  <div class="bitrate-inner">
+    <div class="section-title" style="padding-top:0;">
+      <h2>البيتريت <span>Bitrate</span></h2>
+      <div class="divider"></div>
+      <p>كمية البيانات المُعالجة في الثانية — يؤثر مباشرة على جودة الصورة وحجم الملف</p>
+    </div>
+    <div class="bitrate-chart">
+      <div class="bitrate-row">
+        <div class="bitrate-name">يوتيوب 1080p</div>
+        <div class="bitrate-bar-bg"><div class="bitrate-bar-fill" style="width:16%;"><span class="bitrate-mbps">8 Mbps</span></div></div>
+        <div class="bitrate-tag" style="color:#7ae0a0;">نشر</div>
+      </div>
+      <div class="bitrate-row">
+        <div class="bitrate-name">يوتيوب 4K</div>
+        <div class="bitrate-bar-bg"><div class="bitrate-bar-fill" style="width:35%;"><span class="bitrate-mbps">35-45 Mbps</span></div></div>
+        <div class="bitrate-tag" style="color:#7ae0a0;">نشر</div>
+      </div>
+      <div class="bitrate-row">
+        <div class="bitrate-name">H.264 1080p تصوير</div>
+        <div class="bitrate-bar-bg"><div class="bitrate-bar-fill" style="width:20%;"><span class="bitrate-mbps">25 Mbps</span></div></div>
+        <div class="bitrate-tag" style="color:var(--gold);">جوال/كاميرا</div>
+      </div>
+      <div class="bitrate-row">
+        <div class="bitrate-name">H.264 4K تصوير</div>
+        <div class="bitrate-bar-bg"><div class="bitrate-bar-fill" style="width:48%;"><span class="bitrate-mbps">100 Mbps</span></div></div>
+        <div class="bitrate-tag" style="color:var(--gold);">كاميرا</div>
+      </div>
+      <div class="bitrate-row">
+        <div class="bitrate-name">ProRes 422 1080p</div>
+        <div class="bitrate-bar-bg"><div class="bitrate-bar-fill" style="width:58%;"><span class="bitrate-mbps">147 Mbps</span></div></div>
+        <div class="bitrate-tag" style="color:#7ab5e0;">مونتاج</div>
+      </div>
+      <div class="bitrate-row">
+        <div class="bitrate-name">ProRes 4444 4K</div>
+        <div class="bitrate-bar-bg"><div class="bitrate-bar-fill" style="width:88%;"><span class="bitrate-mbps">500 Mbps</span></div></div>
+        <div class="bitrate-tag" style="color:#7ab5e0;">سينما</div>
+      </div>
+      <div class="bitrate-row">
+        <div class="bitrate-name">RAW 4K</div>
+        <div class="bitrate-bar-bg"><div class="bitrate-bar-fill" style="width:100%;background:linear-gradient(to right,var(--gold-dim),var(--gold-light));"><span class="bitrate-mbps">1-3 Gbps</span></div></div>
+        <div class="bitrate-tag" style="color:#e07070;">ضخم!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     CAMERA SETTINGS
+======================== -->
+<section id="settings">
+  <div class="section-title">
+    <h2>إعدادات <span>التصوير</span></h2>
+    <div class="divider"></div>
+    <p>الإعدادات المثالية للجوال والكاميرا — نسخها مباشرة وابدأ التصوير</p>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-grid">
+
+      <!-- MOBILE SOCIAL -->
+      <div class="settings-card">
+        <div class="settings-card-head">
+          <div class="settings-icon">📱</div>
+          <div>
+            <div class="settings-card-title">جوال — سوشيال ميديا</div>
+            <div style="font-size:.72rem;color:var(--text-muted);">ريلز، تيك توك، ستوريز</div>
+          </div>
+        </div>
+        <div class="settings-row"><span class="settings-key">الريزليوشن</span><span class="settings-val">1080p</span></div>
+        <div class="settings-row"><span class="settings-key">نسبة الأبعاد</span><span class="settings-val">9:16</span></div>
+        <div class="settings-row"><span class="settings-key">الفريم ريت</span><span class="settings-val">30fps</span></div>
+        <div class="settings-row"><span class="settings-key">الكوديك</span><span class="settings-val">H.264</span></div>
+        <div class="settings-row"><span class="settings-key">HDR</span><span class="settings-val rec">مطفي</span></div>
+        <div class="settings-row"><span class="settings-key">الاستقرار</span><span class="settings-val good">مشغّل</span></div>
+      </div>
+
+      <!-- MOBILE YOUTUBE -->
+      <div class="settings-card">
+        <div class="settings-card-head">
+          <div class="settings-icon">🎬</div>
+          <div>
+            <div class="settings-card-title">جوال — يوتيوب احترافي</div>
+            <div style="font-size:.72rem;color:var(--text-muted);">فلوغ، وثائقي، محتوى طويل</div>
+          </div>
+        </div>
+        <div class="settings-row"><span class="settings-key">الريزليوشن</span><span class="settings-val">4K</span></div>
+        <div class="settings-row"><span class="settings-key">نسبة الأبعاد</span><span class="settings-val">16:9</span></div>
+        <div class="settings-row"><span class="settings-key">الفريم ريت</span><span class="settings-val">24fps</span></div>
+        <div class="settings-row"><span class="settings-key">الكوديك</span><span class="settings-val">H.265</span></div>
+        <div class="settings-row"><span class="settings-key">بروفايل اللون</span><span class="settings-val">Flat / Log</span></div>
+        <div class="settings-row"><span class="settings-key">الاستقرار</span><span class="settings-val rec">مطفي (ترايبود)</span></div>
+      </div>
+
+      <!-- MOBILE SLOWMO -->
+      <div class="settings-card">
+        <div class="settings-card-head">
+          <div class="settings-icon">⏱</div>
+          <div>
+            <div class="settings-card-title">جوال — سلو موشن</div>
+            <div style="font-size:.72rem;color:var(--text-muted);">حركة، رياضة، أكشن</div>
+          </div>
+        </div>
+        <div class="settings-row"><span class="settings-key">الريزليوشن</span><span class="settings-val">1080p</span></div>
+        <div class="settings-row"><span class="settings-key">الفريم ريت التصوير</span><span class="settings-val">120fps</span></div>
+        <div class="settings-row"><span class="settings-key">الفريم ريت التشغيل</span><span class="settings-val">24fps</span></div>
+        <div class="settings-row"><span class="settings-key">نتيجة السلو</span><span class="settings-val good">×5</span></div>
+        <div class="settings-row"><span class="settings-key">الإضاءة</span><span class="settings-val">كافية جداً</span></div>
+        <div class="settings-row"><span class="settings-key">الغالق</span><span class="settings-val">1/250</span></div>
+      </div>
+
+      <!-- DSLR/MIRRORLESS -->
+      <div class="settings-card">
+        <div class="settings-card-head">
+          <div class="settings-icon">📷</div>
+          <div>
+            <div class="settings-card-title">كاميرا — إعداد احترافي</div>
+            <div style="font-size:.72rem;color:var(--text-muted);">DSLR / ميرورلس</div>
+          </div>
+        </div>
+        <div class="settings-row"><span class="settings-key">الريزليوشن</span><span class="settings-val">4K / 1080p</span></div>
+        <div class="settings-row"><span class="settings-key">الفريم ريت</span><span class="settings-val">24fps</span></div>
+        <div class="settings-row"><span class="settings-key">الغالق</span><span class="settings-val">1/50</span></div>
+        <div class="settings-row"><span class="settings-key">البروفايل</span><span class="settings-val">S-Log / C-Log</span></div>
+        <div class="settings-row"><span class="settings-key">الكوديك</span><span class="settings-val">All-Intra</span></div>
+        <div class="settings-row"><span class="settings-key">مساحة اللون</span><span class="settings-val">Rec.709</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================
+     GLOSSARY
+======================== -->
+<section id="glossary">
+  <div class="section-title">
+    <h2>قاموس <span>المصطلحات</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="glossary-section">
+    <div class="glossary-grid">
+      <div class="gloss-card"><div class="gloss-term">ريزليوشن</div><div class="gloss-en">RESOLUTION</div><div class="gloss-def">عدد البكسلات الأفقية والعمودية. يحدد وضوح الصورة وحدة التفاصيل.</div></div>
+      <div class="gloss-card"><div class="gloss-term">فريم ريت</div><div class="gloss-en">FRAME RATE / FPS</div><div class="gloss-def">عدد الصور الثابتة في الثانية الواحدة. يؤثر على طبيعة الحركة وملمس الصورة.</div></div>
+      <div class="gloss-card"><div class="gloss-term">بيتريت</div><div class="gloss-en">BITRATE / Mbps</div><div class="gloss-def">كمية البيانات المعالجة في الثانية. كلما زاد = جودة أعلى + حجم أكبر.</div></div>
+      <div class="gloss-card"><div class="gloss-term">كوديك</div><div class="gloss-en">CODEC</div><div class="gloss-def">خوارزمية ضغط وفك ضغط الفيديو. CO(mpressor) + DEC(ompressor).</div></div>
+      <div class="gloss-card"><div class="gloss-term">كونتينر</div><div class="gloss-en">CONTAINER / FORMAT</div><div class="gloss-def">الغلاف الذي يحتوي على الفيديو والصوت والبيانات. MP4 / MOV / MKV / AVI.</div></div>
+      <div class="gloss-card"><div class="gloss-term">إنكودينج</div><div class="gloss-en">ENCODING / EXPORT</div><div class="gloss-def">عملية تحويل المشروع إلى ملف فيديو نهائي. الرندر في برامج المونتاج.</div></div>
+      <div class="gloss-card"><div class="gloss-term">ترانسكود</div><div class="gloss-en">TRANSCODE</div><div class="gloss-def">تحويل الفيديو من كوديك لآخر. مثل تحويل H.265 إلى ProRes للمونتاج.</div></div>
+      <div class="gloss-card"><div class="gloss-term">نطاق ديناميكي</div><div class="gloss-en">DYNAMIC RANGE</div><div class="gloss-def">الفرق بين أظلم نقطة وأبيض نقطة في اللقطة. يُقاس بـ Stop أو EV.</div></div>
+      <div class="gloss-card"><div class="gloss-term">كولور غريد</div><div class="gloss-en">COLOR GRADING</div><div class="gloss-def">تعديل ألوان الفيديو فنياً لإعطاء مظهر احترافي أو إيموشنال معين.</div></div>
+      <div class="gloss-card"><div class="gloss-term">لوط</div><div class="gloss-en">LUT — LOOK UP TABLE</div><div class="gloss-def">جدول تحويل الألوان الجاهز. يحوّل بروفايل اللوغ لمظهر احترافي بنقرة.</div></div>
+      <div class="gloss-card"><div class="gloss-term">موشن بلر</div><div class="gloss-en">MOTION BLUR</div><div class="gloss-def">ضبابية الحركة الطبيعية. تُعطي الصورة إحساساً طبيعياً وغير مجمّدة.</div></div>
+      <div class="gloss-card"><div class="gloss-term">روليينج شاتر</div><div class="gloss-en">ROLLING SHUTTER</div><div class="gloss-def">تشويه يظهر عند الحركة السريعة في الكاميرات ذات السنسور المُسح خطياً. يبدو كالجيلي.</div></div>
+      <div class="gloss-card"><div class="gloss-term">كروب فاكتور</div><div class="gloss-en">CROP FACTOR</div><div class="gloss-def">نسبة حجم السنسور مقارنة بالفل فريم. APS-C = 1.5x، ميكرو 4/3 = 2x.</div></div>
+      <div class="gloss-card"><div class="gloss-term">سنسور</div><div class="gloss-en">SENSOR SIZE</div><div class="gloss-def">حجم الشريحة الضوئية. كلما كبر = ضوء أكثر + بوكيه أجمل + ضجيج أقل.</div></div>
+      <div class="gloss-card"><div class="gloss-term">نويز</div><div class="gloss-en">NOISE / GRAIN</div><div class="gloss-def">الحبيبات الظاهرة في الإضاءة المنخفضة. ISO عالي = نويز أكثر.</div></div>
+      <div class="gloss-card"><div class="gloss-term">ديبث أوف فيلد</div><div class="gloss-en">DEPTH OF FIELD</div><div class="gloss-def">مسافة التركيز الواضحة في الصورة. F صغيرة = DOF ضيق = بوكيه.</div></div>
+      <div class="gloss-card"><div class="gloss-term">بوكيه</div><div class="gloss-en">BOKEH / BACKGROUND BLUR</div><div class="gloss-def">تمييع الخلفية خلف الموضوع. يُعطي الإحساس السينمائي والاحترافي.</div></div>
+      <div class="gloss-card"><div class="gloss-term">تيمبكود</div><div class="gloss-en">TIMECODE</div><div class="gloss-def">ترقيم الوقت بصيغة HH:MM:SS:FF. يُستخدم للتنسيق بين الصوت والصورة في المونتاج.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <b>م. علي فوده</b> — دورة مصطلحات المونتاج الاحترافي<br>
+  جميع الحقوق محفوظة © 2025
+</footer>
+
+</body>
+</html>
